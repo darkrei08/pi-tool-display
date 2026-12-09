@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -6,6 +6,9 @@ import { join } from "node:path";
 // this, a real config.json under ~/.pi/agent/extensions/pi-tool-display can
 // disable built-in tool overrides and make registration assertions
 // environment-dependent.
-process.env.PI_CODING_AGENT_DIR = mkdtempSync(
-  join(tmpdir(), "pi-tool-display-test-agent-"),
-);
+const testAgentDir = mkdtempSync(join(tmpdir(), "pi-tool-display-test-agent-"));
+process.env.PI_CODING_AGENT_DIR = testAgentDir;
+
+process.once("exit", () => {
+  rmSync(testAgentDir, { recursive: true, force: true });
+});
