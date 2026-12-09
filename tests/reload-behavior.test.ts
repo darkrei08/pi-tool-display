@@ -456,7 +456,7 @@ test("4: MCP tools get re-decorated on reload (new wrappedMcpToolNames set)", ()
 test("5: UserMessageComponent prototype is patched on first call and safe on reload", () => {
   const { api } = createApiStub();
 
-  const proto = UserMessageComponent.prototype as PatchableUserMessagePrototype;
+  const proto = UserMessageComponent.prototype as unknown as PatchableUserMessagePrototype;
 
   // Before any patching
   const originalRenderBefore = proto.__piUserMessageOriginalRender;
@@ -489,7 +489,7 @@ test("5: UserMessageComponent prototype is patched on first call and safe on rel
 });
 
 test("5: patchNativeUserMessagePrototype can be called multiple times safely", () => {
-  const proto = UserMessageComponent.prototype as PatchableUserMessagePrototype;
+  const proto = UserMessageComponent.prototype as unknown as PatchableUserMessagePrototype;
 
   // Track the original render before any patching (tests share process state,
   // so this might already be patched; we record what's there.)
